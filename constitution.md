@@ -1,43 +1,25 @@
-# Constitución · Mesa de Ayuda
+# Constitución
 
-Acuerdos del proyecto. Los leen personas y agentes. Cambian poco y solo con acuerdo del equipo.
+Acuerdos del proyecto Mesa de Ayuda. Cambian poco y solo con acuerdo del equipo.
 
 ## Misión y audiencia
 
-API para gestionar tickets de soporte con SLA por prioridad y escalamiento en tres niveles.
-
-- Usan la API: soporte y producto (Martín), operaciones (Sofía) y el cliente final.
-- La mantiene ingeniería (Lucía).
-- No hace: chat con el cliente ni facturación.
+Mesa de Ayuda es una API interna para gestionar tickets de soporte. La usan las personas de soporte y de operaciones. Quien reporta el problema queda registrado como dato del ticket (cliente, nombre y contacto); no es un usuario de la API.
 
 ## Stack
 
-- Python 3.12 + FastAPI
-- PostgreSQL (SQLite en tests)
-- pytest
-- Docker Compose: todo el servicio levanta con `docker compose up`
+Python con FastAPI, PostgreSQL, pruebas con pytest y ejecución con Docker Compose. Las versiones se eligen al implementar. Los specs de cada fase no deciden stack: el stack vive acá.
 
 ## Calidad
 
-- Primero el test: cada criterio `R<n>` del spec tiene al menos un test con el mismo id.
-- Todo cambio entra por PR al `main` del fork, revisado por otro integrante del grupo.
-- Un PR cubre una sola fase y cita los criterios que implementa.
+Cada fase se verifica con tests de comportamiento de la API contra PostgreSQL real, levantado con Docker Compose. La cobertura de líneas del código de la aplicación es al menos 80%. Quedan fuera de esa medida los tests y las migraciones.
 
 ## Seguridad y datos
 
-- Solo datos sintéticos: nada de personas ni sistemas reales, incluidos los datos personales de
-  quien reporta.
-- De quien reporta se guardan nombre, contacto y empresa, y nada más.
-- Ningún secreto en el repo: la configuración va por variables de entorno.
-- Los tickets no se borran, tampoco los cerrados.
-- El acceso a los tickets depende del rol (cliente final, soporte, operaciones, administrador) y,
-  en usuarios internos, de su sector.
+Estas fases no exigen autenticación. Quien llega a la API puede crear y leer tickets. Todos los datos del proyecto son sintéticos: no se usan datos reales de personas ni de sistemas. El nombre y el contacto de quien reporta no se escriben en los logs. Al cerrar un ticket (MDA-3) se anonimizan el nombre y el contacto; el resto del ticket permanece.
 
 ## Forma de trabajo
 
-- El orden de trabajo vive en `specs/backlog.md`: fases chicas, una por historia `MDA-n`.
-- Un spec por fase en `specs/NNN-<tema>/spec.md`, escrito antes del código.
-- Los specs describen el qué y el porqué, sin decisiones de stack (eso va en el plan).
-- Si cambia el comportamiento, cambia primero el spec.
-- Ramas con la clave de la historia: `MDA-1-tickets`.
-- El agente propone, el equipo firma.
+El orden de trabajo está en [specs/backlog.md](specs/backlog.md): fases chicas, en orden de implementación, una historia `MDA-n` por fase. Se revisa entre fase y fase. Se implementa una fase por vez, la primera casilla sin marcar.
+
+Antes de escribir código de una fase existe su spec en `specs/NNN-<slug>/spec.md`. Los requisitos del spec usan la sintaxis EARS y llevan ids `R1`, `R2`, y así sucesivamente. El spec describe comportamiento. No elige framework, base de datos ni formato de error.

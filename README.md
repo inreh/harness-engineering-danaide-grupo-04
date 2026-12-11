@@ -26,6 +26,7 @@ Martín ya cargó estas historias. Las claves son las de Jira; el número no es 
 - **MDA-5** Escalar de nivel (1, 2 y 3).
 - **MDA-6** SLA vencido: marcar el ticket y escalarlo.
 - **MDA-7** Reportes para operaciones: abiertos por nivel y cumplimiento de SLA.
+- **MDA-8** Listar y filtrar tickets. Sale de partir MDA-1; falta cargarla en Jira.
 
 ## Cómo arranca cada grupo
 
@@ -45,6 +46,18 @@ las demos de clase.
 Para los gates en CI, habilitar las Actions en la pestaña **Actions** del fork: GitHub las deja
 apagadas en los forks. Si este README cambia después de hacer el fork, el botón **Sync fork** trae
 los cambios.
+
+**¿El grupo no llegó con su spec 001?** La rama `referencia/clase-01` trae constitución, setlist y
+spec 001, sin código. Un fork hecho solo con `main` (la opción que GitHub deja tildada) no la tiene,
+y **Sync fork** tampoco la trae. Para arrancar MDA-1 desde ahí:
+
+```bash
+git remote add upstream https://github.com/deployr-ai/harness-engineering-danaide.git
+git fetch upstream referencia/clase-01
+git switch -c MDA-1-tickets upstream/referencia/clase-01
+```
+
+Antes de la clase 3, el grupo reescribe la constitución con su propia entrevista.
 
 ## Cómo trabajamos
 
