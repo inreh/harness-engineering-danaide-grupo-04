@@ -20,13 +20,14 @@ construimos entre todos, de a una fase por vez, trabajando con un agente de cód
 Martín ya cargó estas historias. Las claves son las de Jira; el número no es el orden de trabajo.
 
 - **MDA-1** Crear y consultar tickets.
-- **MDA-2** Asignar y responder tickets.
+- **MDA-2** Asignar tickets (responder pasó a MDA-9).
 - **MDA-3** Cerrar tickets.
 - **MDA-4** SLA por prioridad: vencimientos de primera respuesta y de resolución.
 - **MDA-5** Escalar de nivel (1, 2 y 3).
 - **MDA-6** SLA vencido: marcar el ticket y escalarlo.
 - **MDA-7** Reportes para operaciones: abiertos por nivel y cumplimiento de SLA.
 - **MDA-8** Listar y filtrar tickets. Sale de partir MDA-1; falta cargarla en Jira.
+- **MDA-9** Responder tickets: registrar la primera respuesta. Sale de partir MDA-2; falta cargarla en Jira.
 
 ## Cómo arranca cada grupo
 
