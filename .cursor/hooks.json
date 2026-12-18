@@ -6,6 +6,12 @@
         "command": "python .cursor/hooks/spec_primero.py",
         "matcher": "Write",
         "timeout": 10
+      },
+      {
+        "command": "python .cursor/hooks/datos_personales.py",
+        "matcher": "Write",
+        "timeout": 10,
+        "failClosed": true
       }
     ],
     "beforeShellExecution": [

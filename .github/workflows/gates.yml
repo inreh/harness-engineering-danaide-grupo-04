@@ -40,6 +40,16 @@ jobs:
           python-version: "3.12"
       - run: python evals/eval_spec.py
 
+  datos-personales:
+    name: Datos personales (nombre y contacto fuera de los logs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .cursor/hooks/datos_personales.py --repo
+
   secretos:
     name: Secretos (gitleaks)
     runs-on: ubuntu-latest
